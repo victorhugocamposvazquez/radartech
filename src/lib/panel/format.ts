@@ -25,3 +25,23 @@ export const eur = (n: number) => n.toLocaleString("es-ES", { style: "currency",
 export function daysAgoIso(days: number, now: Date = new Date()): string {
   return new Date(now.getTime() - days * 86_400_000).toISOString();
 }
+
+/** Día (AAAA-MM-DD) en hora de Madrid. */
+export function madridDay(iso: string | Date): string {
+  return new Date(iso).toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" });
+}
+
+/** Suma valores por día para los últimos `days` días (el último es hoy). Los días sin datos valen 0. */
+export function sumByDay<T>(rows: T[], dateOf: (r: T) => string, valueOf: (r: T) => number, days: number, now: Date = new Date()): { day: string; value: number }[] {
+  const out = Array.from({ length: days }, (_, i) => ({ day: madridDay(new Date(now.getTime() - (days - 1 - i) * 86_400_000)), value: 0 }));
+  const index = new Map(out.map((d, i) => [d.day, i]));
+  for (const r of rows) {
+    const i = index.get(madridDay(dateOf(r)));
+    if (i !== undefined) out[i].value += valueOf(r);
+  }
+  return out;
+}
+
+export function shortDay(day: string): string {
+  return new Date(`${day}T12:00:00Z`).toLocaleDateString("es-ES", { day: "numeric", month: "short", timeZone: "UTC" });
+}

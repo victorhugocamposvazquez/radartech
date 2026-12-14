@@ -17,3 +17,5 @@ export const IconSearch = ({ className }: P) => <svg {...base} className={c(clas
 export const IconBook = ({ className }: P) => <svg {...base} className={c(className)}><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H16v12H5.5A1.5 1.5 0 0 0 4 16.5v-12ZM4 16.5A1.5 1.5 0 0 0 5.5 18H16" /></svg>;
 export const IconAlert = ({ className }: P) => <svg {...base} className={c(className)}><path d="M10 3 2.5 16h15L10 3ZM10 8v3.5M10 14h.01" /></svg>;
 export const IconBolt = ({ className }: P) => <svg {...base} className={c(className)}><path d="M11 2 4 11h5l-1 7 7-9h-5l1-7Z" /></svg>;
+export const IconGear = ({ className }: P) => <svg {...base} className={c(className)}><circle cx="10" cy="10" r="2.5" /><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4" /></svg>;
+export const IconHelp = ({ className }: P) => <svg {...base} className={c(className)}><circle cx="10" cy="10" r="7.5" /><path d="M8 8a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2v.5M10 14h.01" /></svg>;

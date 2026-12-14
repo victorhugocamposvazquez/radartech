@@ -10,7 +10,7 @@ type Props = { email: string; initials: string; workspace: string | null; role: 
 export function Avatar({ initials, size = "md" }: { initials: string; size?: "sm" | "md" | "lg" }) {
   const s = size === "lg" ? "h-14 w-14 text-lg" : size === "sm" ? "h-7 w-7 text-[11px]" : "h-8 w-8 text-xs";
   return (
-    <span className={`grid shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-cyan-500 font-semibold text-white ring-2 ring-white ${s}`} aria-hidden="true">
+    <span className={`grid shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-fuchsia-500 font-semibold text-white ${s}`} aria-hidden="true">
       {initials}
     </span>
   );
@@ -29,7 +29,7 @@ export function UserMenu({ email, initials, workspace, role, compact = false }: 
     return () => { document.removeEventListener("mousedown", onClick); document.removeEventListener("keydown", onKey); };
   }, [open]);
 
-  const item = "flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-sm text-slate-700 transition hover:bg-slate-100";
+  const item = "flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-sm text-[#414552] transition hover:bg-[#f6f8fa]";
   return (
     <div ref={ref} className="relative">
       <button
@@ -37,31 +37,31 @@ export function UserMenu({ email, initials, workspace, role, compact = false }: 
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className={`flex items-center gap-2.5 rounded-lg text-left transition hover:bg-slate-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/20 ${compact ? "p-1" : "w-full p-2"}`}
+        className={`flex items-center gap-2.5 rounded-lg text-left transition hover:bg-[#f6f8fa] focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/20 ${compact ? "p-1" : "w-full p-2"}`}
       >
         <Avatar initials={initials} size={compact ? "sm" : "md"} />
         {!compact && (
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm font-medium text-slate-900">{email}</span>
-            <span className="block truncate text-xs text-slate-500">{workspace ?? "Sin espacio"}{role ? ` · ${role}` : ""}</span>
+            <span className="block truncate text-sm font-medium text-[#1a1f36]">{email}</span>
+            <span className="block truncate text-xs text-[#687385]">{workspace ?? "Sin espacio"}{role ? ` · ${role}` : ""}</span>
           </span>
         )}
-        <IconChevron className={`h-4 w-4 shrink-0 text-slate-400 transition ${open ? "rotate-180" : ""}`} />
+        <IconChevron className={`h-4 w-4 shrink-0 text-[#a3acb9] transition ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
         <div
           role="menu"
-          className={`absolute z-50 w-64 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl shadow-slate-900/10 ${compact ? "right-0 top-full mt-2" : "bottom-full left-0 mb-2"}`}
+          className={`absolute z-50 w-64 rounded-lg bg-white p-1.5 shadow-[0_0_0_1px_rgb(64_68_82/0.08),0_8px_30px_rgb(64_68_82/0.16)] ${compact ? "right-0 top-full mt-2" : "bottom-full left-0 mb-2"}`}
         >
-          <div className="border-b border-slate-100 px-2.5 pb-2.5 pt-1.5">
-            <p className="truncate text-sm font-medium text-slate-900">{email}</p>
-            <p className="truncate text-xs text-slate-500">{workspace ?? "Sin espacio de trabajo"}</p>
+          <div className="border-b border-[#ebeef1] px-2.5 pb-2.5 pt-1.5">
+            <p className="truncate text-sm font-medium text-[#1a1f36]">{email}</p>
+            <p className="truncate text-xs text-[#687385]">{workspace ?? "Sin espacio de trabajo"}</p>
           </div>
           <div className="py-1">
             <Link role="menuitem" href="/cuenta" className={item} onClick={() => setOpen(false)}><IconUser /> Mi cuenta</Link>
             <Link role="menuitem" href="/sistema" className={item} onClick={() => setOpen(false)}><IconBook /> Documentación</Link>
           </div>
-          <form action={logout} className="border-t border-slate-100 pt-1">
+          <form action={logout} className="border-t border-[#ebeef1] pt-1">
             <button role="menuitem" className={`${item} text-red-600 hover:bg-red-50`}><IconLogout /> Cerrar sesión</button>
           </form>
         </div>

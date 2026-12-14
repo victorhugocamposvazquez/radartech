@@ -1,33 +1,47 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { AreaChart, Change, periodChange } from "@/components/chart";
 import { NoAccess } from "@/components/empty";
-import { IconAlert, IconBolt, IconRadar } from "@/components/icons";
-import { Badge, Card, PageHeader, SectionTitle } from "@/components/ui";
-import { daysAgoIso } from "@/lib/panel/format";
+import { IconAlert, IconBolt } from "@/components/icons";
+import { Badge, Card } from "@/components/ui";
+import { daysAgoIso, shortDay, sumByDay } from "@/lib/panel/format";
 import { eur, formatDate, getPanelSession } from "@/lib/panel/session";
 import { createClient } from "@/lib/supabase/server";
 
-function Kpi({ label, value, hint, accent }: { label: string; value: string; hint: string; accent: string }) {
+const DAYS = 30;
+const n = (v: number) => v.toLocaleString("es-ES");
+
+function Stat({ label, value, sub, href }: { label: string; value: string; sub?: string; href?: string }) {
   return (
-    <Card className="relative overflow-hidden p-5">
-      <span className={`absolute inset-x-0 top-0 h-0.5 ${accent}`} aria-hidden="true" />
-      <p className="text-sm text-slate-500">{label}</p>
-      <p className="mt-2 text-3xl font-semibold tracking-tight tabular-nums text-slate-900">{value}</p>
-      <p className="mt-1 text-xs text-slate-500">{hint}</p>
-    </Card>
+    <div className="py-4 first:pt-0 last:pb-0">
+      <div className="flex items-center justify-between">
+        <p className="text-sm text-[#687385]">{label}</p>
+        {href && <Link href={href} className="text-sm font-medium text-brand-600 hover:text-[#1a1f36]">Ver</Link>}
+      </div>
+      <p className="mt-1 text-xl font-semibold tabular-nums text-[#1a1f36]">{value}</p>
+      {sub && <p className="text-xs text-[#687385]">{sub}</p>}
+    </div>
   );
 }
 
-function Step({ done, title, detail }: { done: boolean; title: string; detail: string }) {
+function ChartCard({ id, title, total, values, days, color, stroke }: { id: string; title: string; total: string; values: number[]; days: string[]; color: string; stroke: string }) {
+  const empty = values.every((v) => v === 0);
   return (
-    <li className="flex gap-3 px-5 py-3.5">
-      <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full text-[11px] font-bold ${done ? "bg-emerald-500 text-white" : "border-2 border-slate-300 text-transparent"}`} aria-hidden="true">✓</span>
-      <div>
-        <p className={`text-sm font-medium ${done ? "text-slate-500 line-through decoration-slate-300" : "text-slate-900"}`}>{title}</p>
-        {!done && <p className="text-sm text-slate-500">{detail}</p>}
+    <div className="flex flex-col">
+      <div className="flex items-center gap-2">
+        <p className="text-sm font-medium text-[#414552]">{title}</p>
+        <Change value={periodChange(values)} />
       </div>
-      <span className="sr-only">{done ? "Hecho" : "Pendiente"}</span>
-    </li>
+      <p className="mt-1 text-xl font-semibold tabular-nums text-[#1a1f36]">{total}</p>
+      <div className="relative mt-3 h-24">
+        <AreaChart values={values} height={96} fillId={id} from={color} strokeClass={stroke} showGrid={false} />
+        {empty && <p className="absolute inset-0 grid place-items-center text-xs text-[#a3acb9]">Sin datos en el periodo</p>}
+      </div>
+      <div className="mt-1.5 flex justify-between text-[11px] text-[#a3acb9]">
+        <span>{shortDay(days[0])}</span>
+        <span>Hoy</span>
+      </div>
+    </div>
   );
 }
 
@@ -36,156 +50,171 @@ async function Overview() {
   if (!session?.workspace) return <NoAccess />;
 
   const supabase = await createClient();
-  const since = daysAgoIso(30);
-  const [products, revenue, usage, alerts, decisions, lastScore] = await Promise.all([
-    supabase.from("products").select("stage, score").limit(5000),
-    supabase.from("revenue_events").select("kind, amount_eur, cost_eur").gte("occurred_at", since),
-    supabase.from("usage_events").select("cost_eur").gte("occurred_at", since),
-    supabase.from("alerts").select("id, severity, title, created_at").eq("resolved", false).order("created_at", { ascending: false }).limit(5),
-    supabase.from("decisions").select("id, action, from_stage, to_stage, decided_at, products(title)").order("decided_at", { ascending: false }).limit(6),
+  const since = daysAgoIso(DAYS);
+  const [daily, stages, revenue, usage, alerts, decisions, lastScore] = await Promise.all([
+    supabase.rpc("daily_radar_stats", { days: DAYS }),
+    supabase.from("products").select("stage").limit(5000),
+    supabase.from("revenue_events").select("kind, amount_eur, occurred_at").gte("occurred_at", since),
+    supabase.from("usage_events").select("cost_eur, occurred_at").gte("occurred_at", since),
+    supabase.from("alerts").select("id, severity, title, created_at").eq("resolved", false).order("created_at", { ascending: false }).limit(4),
+    supabase.from("decisions").select("id, action, from_stage, to_stage, decided_at, products(title)").order("decided_at", { ascending: false }).limit(4),
     supabase.from("product_scores").select("computed_at").order("computed_at", { ascending: false }).limit(1).maybeSingle(),
   ]);
-  const error = [products, revenue, usage, alerts, decisions].find((r) => r.error)?.error;
+  const error = [daily, stages, revenue, usage, alerts, decisions].find((r) => r.error)?.error;
 
-  const list = products.data ?? [];
+  const series = (daily.data ?? []) as { day: string; scanned: number; candidates: number }[];
+  const days = series.length ? series.map((d) => d.day) : sumByDay([], () => "", () => 0, DAYS).map((d) => d.day);
+  const scanned = series.length ? series.map((d) => Number(d.scanned)) : Array(DAYS).fill(0);
+  const candidates = series.length ? series.map((d) => Number(d.candidates)) : Array(DAYS).fill(0);
+  const income = sumByDay(revenue.data ?? [], (r) => r.occurred_at, (r) => (r.kind === "refund" ? -1 : 1) * Number(r.amount_eur), DAYS).map((d) => d.value);
+  const cost = sumByDay(usage.data ?? [], (r) => r.occurred_at, (r) => Number(r.cost_eur), DAYS).map((d) => d.value);
+
+  const today = scanned.at(-1) ?? 0;
+  const yesterday = scanned.at(-2) ?? 0;
+  const list = stages.data ?? [];
   const inTest = list.filter((p) => p.stage === "testing").length;
   const live = list.filter((p) => p.stage === "live" || p.stage === "affiliate").length;
-  const income = (revenue.data ?? []).reduce((a, r) => a + (r.kind === "refund" ? -1 : 1) * Number(r.amount_eur), 0);
-  const toolCost = (usage.data ?? []).reduce((a, r) => a + Number(r.cost_eur), 0);
-
-  const buckets = Array.from({ length: 10 }, (_, i) => ({ from: i * 10, n: 0 }));
-  for (const p of list) if (p.score !== null) buckets[Math.min(9, Math.floor(Number(p.score) / 10))].n++;
-  const maxBucket = Math.max(1, ...buckets.map((b) => b.n));
-  const scored = buckets.reduce((a, b) => a + b.n, 0);
+  const sum = (v: number[]) => v.reduce((a, b) => a + b, 0);
 
   const setup = [
     { done: true, title: "Cuenta creada y con acceso", detail: "" },
-    { done: Boolean(process.env.CJ_API_KEY), title: "Clave del proveedor CJ Dropshipping", detail: "Añade CJ_API_KEY en las variables de Vercel." },
-    { done: Boolean(process.env.SUPABASE_SECRET_KEY), title: "Clave secreta de Supabase", detail: "Añade SUPABASE_SECRET_KEY en las variables de Vercel." },
-    { done: Boolean(lastScore.data), title: "Primera recogida del radar", detail: "Se lanza sola cada día a las 06:00 una vez estén las claves." },
+    { done: Boolean(process.env.CJ_API_KEY), title: "Clave de CJ Dropshipping", detail: "Variable CJ_API_KEY en Vercel." },
+    { done: Boolean(process.env.SUPABASE_SECRET_KEY), title: "Clave secreta de Supabase", detail: "Variable SUPABASE_SECRET_KEY en Vercel." },
+    { done: Boolean(lastScore.data), title: "Primera recogida del radar", detail: "Automática cada día a las 06:00." },
   ];
-  const pending = setup.filter((s) => !s.done).length;
+  const done = setup.filter((s) => s.done).length;
 
   return (
-    <div className="space-y-10">
-      <PageHeader title={`Hola, ${session.user.email.split("@")[0]}`} description={`Resumen de ${session.workspace.name} en los últimos 30 días.`}>
-        <Badge tone={lastScore.data ? "green" : "slate"}>
-          {lastScore.data ? `Última recogida: ${formatDate(lastScore.data.computed_at, true)}` : "Sin recogidas todavía"}
-        </Badge>
-      </PageHeader>
+    <div className="space-y-12">
+      {error && <p role="alert" className="rounded-md bg-[#ffe7f2] px-4 py-3 text-sm text-[#b3093c]">No se han podido cargar todos los datos: {error.message}</p>}
 
-      {error && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">No se han podido cargar todos los datos: {error.message}</p>}
-
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        <Kpi label="Productos analizados" value={list.length.toLocaleString("es-ES")} hint="En todas las fases" accent="bg-gradient-to-r from-brand-500 to-cyan-500" />
-        <Kpi label="En test" value={inTest.toLocaleString("es-ES")} hint={`${live} ya vendiendo`} accent="bg-cyan-500" />
-        <Kpi label="Ingresos" value={eur(income)} hint="Ventas y comisiones, menos devoluciones" accent="bg-emerald-500" />
-        <Kpi label="Coste de herramientas" value={eur(toolCost)} hint="Vídeos, análisis y publicaciones" accent="bg-fuchsia-500" />
-      </div>
-
-      <div className="grid gap-6 lg:grid-cols-3">
-        <section aria-labelledby="distribucion" className="space-y-3 lg:col-span-2">
-          <div className="flex items-center justify-between">
-            <SectionTitle id="distribucion">Distribución de puntuaciones</SectionTitle>
-            <Link href="/radar" className="text-sm font-medium text-brand-600 hover:text-brand-700">Ver radar →</Link>
-          </div>
-          <Card className="p-5">
-            {scored === 0 ? (
-              <div className="grid h-48 place-items-center text-center">
-                <div>
-                  <IconRadar className="mx-auto h-8 w-8 text-slate-300" />
-                  <p className="mt-2 text-sm text-slate-500">Aparecerá tras la primera recogida del radar.</p>
-                </div>
+      <section aria-labelledby="hoy">
+        <h1 id="hoy" className="text-[28px] font-bold tracking-tight text-[#1a1f36]">Hoy</h1>
+        <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_260px]">
+          <div>
+            <div className="flex flex-wrap gap-x-10 gap-y-3">
+              <div>
+                <p className="text-sm text-[#687385]">Productos analizados</p>
+                <p className="mt-1 text-xl font-semibold tabular-nums text-[#1a1f36]">{n(today)}</p>
               </div>
-            ) : (
-              <figure>
-                <div className="flex h-48 items-end gap-2" role="img" aria-label={`Productos por tramo de puntuación: ${buckets.map((b) => `${b.from}-${b.from + 9}: ${b.n}`).join(", ")}`}>
-                  {buckets.map((b) => (
-                    <div key={b.from} className="group relative flex h-full flex-1 flex-col justify-end">
-                      <span className="pointer-events-none absolute -top-1 left-1/2 -translate-x-1/2 -translate-y-full rounded bg-slate-900 px-1.5 py-0.5 text-[11px] font-medium text-white opacity-0 transition group-hover:opacity-100">{b.n}</span>
-                      <div
-                        className={`rounded-t-md ${b.from >= 70 ? "bg-gradient-to-t from-brand-600 to-cyan-400" : "bg-slate-200 group-hover:bg-slate-300"}`}
-                        style={{ height: `${Math.max(2, (b.n / maxBucket) * 100)}%` }}
-                      />
-                    </div>
-                  ))}
+              <div>
+                <p className="text-sm text-[#687385]">Ayer</p>
+                <p className="mt-1 text-xl font-semibold tabular-nums text-[#a3acb9]">{n(yesterday)}</p>
+              </div>
+            </div>
+            <div className="relative mt-6 h-52">
+              <AreaChart values={scanned} height={208} fillId="hoy-area" from="#5b5bf6" />
+              {sum(scanned) === 0 && (
+                <div className="absolute inset-0 grid place-items-center">
+                  <p className="rounded-md bg-white/90 px-3 py-1.5 text-sm text-[#687385] shadow-[0_0_0_1px_#ebeef1]">La actividad aparecerá tras la primera recogida del radar</p>
                 </div>
-                <div className="mt-2 flex gap-2 text-center text-[11px] text-slate-400" aria-hidden="true">
-                  {buckets.map((b) => <span key={b.from} className="flex-1">{b.from}</span>)}
-                </div>
-                <figcaption className="mt-3 text-xs text-slate-500">En color, los tramos que superan el umbral para entrar en test (70).</figcaption>
-              </figure>
-            )}
-          </Card>
-        </section>
+              )}
+            </div>
+            <div className="mt-2 flex justify-between text-xs text-[#a3acb9]">
+              <span>{shortDay(days[0])}</span>
+              <span>{shortDay(days[Math.floor(days.length / 2)])}</span>
+              <span>Hoy</span>
+            </div>
+          </div>
 
+          <div className="divide-y divide-[#ebeef1] border-t border-[#ebeef1] pt-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+            <Stat label="Candidatos hoy (≥ 70)" value={n(candidates.at(-1) ?? 0)} href="/radar" />
+            <Stat label="En test" value={n(inTest)} sub={`${n(live)} vendiendo`} />
+            <Stat label="Última recogida" value={lastScore.data ? formatDate(lastScore.data.computed_at, true) : "Ninguna"} href="/sistema" />
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="periodo" className="space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ebeef1] pb-4">
+          <h2 id="periodo" className="text-lg font-bold tracking-tight text-[#1a1f36]">Resumen del periodo</h2>
+          <span className="rounded-md bg-white px-2.5 py-1 text-sm font-medium text-[#414552] shadow-[0_0_0_1px_rgb(64_68_82/0.16),0_2px_5px_rgb(64_68_82/0.08)]">Últimos 30 días</span>
+        </div>
+        <div className="grid gap-x-12 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
+          <ChartCard id="c-cand" title="Candidatos detectados" total={n(sum(candidates))} values={candidates} days={days} color="#5b5bf6" stroke="stroke-brand-500" />
+          <ChartCard id="c-inc" title="Ingresos" total={eur(sum(income))} values={income} days={days} color="#10b981" stroke="stroke-emerald-500" />
+          <ChartCard id="c-cost" title="Coste de herramientas" total={eur(sum(cost))} values={cost} days={days} color="#d946ef" stroke="stroke-fuchsia-500" />
+        </div>
+      </section>
+
+      <div className="grid gap-10 lg:grid-cols-3">
         <section aria-labelledby="puesta" className="space-y-3">
           <div className="flex items-center justify-between">
-            <SectionTitle id="puesta">Puesta en marcha</SectionTitle>
-            <Badge tone={pending ? "amber" : "green"}>{pending ? `${pending} pendientes` : "Completa"}</Badge>
+            <h2 id="puesta" className="text-base font-bold text-[#1a1f36]">Puesta en marcha</h2>
+            <span className="text-sm text-[#687385]">{done} de {setup.length}</span>
           </div>
-          <Card><ul className="divide-y divide-slate-100">{setup.map((s) => <Step key={s.title} {...s} />)}</ul></Card>
+          <div className="h-1.5 overflow-hidden rounded-full bg-[#ebeef1]" aria-hidden="true">
+            <div className="h-full rounded-full bg-brand-500" style={{ width: `${(done / setup.length) * 100}%` }} />
+          </div>
+          <ul className="divide-y divide-[#ebeef1]">
+            {setup.map((s) => (
+              <li key={s.title} className="flex gap-3 py-3">
+                <span className={`mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full text-[10px] font-bold ${s.done ? "bg-brand-500 text-white" : "border border-[#c0c8d2] text-transparent"}`} aria-hidden="true">✓</span>
+                <div className="min-w-0">
+                  <p className={`text-sm ${s.done ? "text-[#687385]" : "font-medium text-[#1a1f36]"}`}>{s.title}</p>
+                  {!s.done && <p className="text-xs text-[#687385]">{s.detail}</p>}
+                </div>
+                <span className="sr-only">{s.done ? "Hecho" : "Pendiente"}</span>
+              </li>
+            ))}
+          </ul>
         </section>
-      </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <section aria-labelledby="alertas" id="alertas" className="scroll-mt-20 space-y-3">
-          <SectionTitle id="alertas-t">Alertas</SectionTitle>
-          <Card>
-            {(alerts.data ?? []).length === 0 ? (
-              <p className="flex items-center gap-2 px-5 py-6 text-sm text-slate-500"><span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />Todo en orden. No hay alertas abiertas.</p>
-            ) : (
-              <ul className="divide-y divide-slate-100">
-                {alerts.data!.map((a) => (
-                  <li key={a.id} className="flex items-start gap-3 px-5 py-3.5">
-                    <IconAlert className={`mt-0.5 h-4 w-4 shrink-0 ${a.severity === "error" ? "text-red-500" : "text-amber-500"}`} />
-                    <div className="min-w-0">
-                      <p className="text-sm font-medium text-slate-900">{a.title}</p>
-                      <p className="text-xs text-slate-500">{formatDate(a.created_at, true)}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Card>
+        <section id="alertas" aria-labelledby="alertas-t" className="scroll-mt-20 space-y-3">
+          <h2 id="alertas-t" className="text-base font-bold text-[#1a1f36]">Alertas</h2>
+          {(alerts.data ?? []).length === 0 ? (
+            <Card className="flex items-center gap-2 px-4 py-4 text-sm text-[#687385]"><span className="h-2 w-2 rounded-full bg-[#1ea672]" aria-hidden="true" />Todo en orden</Card>
+          ) : (
+            <ul className="divide-y divide-[#ebeef1]">
+              {alerts.data!.map((a) => (
+                <li key={a.id} className="flex items-start gap-3 py-3">
+                  <IconAlert className={`mt-0.5 h-4 w-4 shrink-0 ${a.severity === "error" ? "text-[#df1b41]" : "text-[#c84801]"}`} />
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-[#1a1f36]">{a.title}</p>
+                    <p className="text-xs text-[#687385]">{formatDate(a.created_at, true)}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
 
         <section aria-labelledby="decisiones" className="space-y-3">
-          <SectionTitle id="decisiones">Últimas decisiones del sistema</SectionTitle>
-          <Card>
-            {(decisions.data ?? []).length === 0 ? (
-              <p className="flex items-center gap-2 px-5 py-6 text-sm text-slate-500"><IconBolt className="h-4 w-4 text-slate-400" />El sistema aún no ha tomado decisiones.</p>
-            ) : (
-              <ul className="divide-y divide-slate-100">
-                {decisions.data!.map((d) => (
-                  <li key={d.id} className="flex items-start gap-3 px-5 py-3.5">
-                    <IconBolt className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-medium text-slate-900">{(d.products as unknown as { title: string } | null)?.title ?? d.action}</p>
-                      <p className="text-xs text-slate-500">{d.from_stage ?? "–"} → {d.to_stage ?? "–"} · {formatDate(d.decided_at, true)}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Card>
+          <h2 id="decisiones" className="text-base font-bold text-[#1a1f36]">Decisiones del sistema</h2>
+          {(decisions.data ?? []).length === 0 ? (
+            <Card className="flex items-center gap-2 px-4 py-4 text-sm text-[#687385]"><IconBolt className="h-4 w-4 text-[#a3acb9]" />Aún no hay decisiones</Card>
+          ) : (
+            <ul className="divide-y divide-[#ebeef1]">
+              {decisions.data!.map((d) => (
+                <li key={d.id} className="flex items-start gap-3 py-3">
+                  <IconBolt className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium text-[#1a1f36]">{(d.products as unknown as { title: string } | null)?.title ?? d.action}</p>
+                    <p className="text-xs text-[#687385]">{d.from_stage ?? "–"} → {d.to_stage ?? "–"} · {formatDate(d.decided_at, true)}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       </div>
+
+      <p className="text-xs text-[#a3acb9]"><Badge tone="slate">{session.workspace.name}</Badge> · Datos en hora de Madrid</p>
     </div>
   );
 }
 
 function Skeleton() {
   return (
-    <div role="status" aria-label="Cargando el resumen" className="animate-pulse space-y-10">
-      <div className="h-10 w-64 rounded-lg bg-slate-200" />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{[0, 1, 2, 3].map((i) => <div key={i} className="h-28 rounded-xl bg-slate-200/70" />)}</div>
-      <div className="grid gap-6 lg:grid-cols-3"><div className="h-64 rounded-xl bg-slate-200/70 lg:col-span-2" /><div className="h-64 rounded-xl bg-slate-200/70" /></div>
+    <div role="status" aria-label="Cargando el inicio" className="animate-pulse space-y-12">
+      <div className="h-9 w-24 rounded-md bg-[#ebeef1]" />
+      <div className="grid gap-10 lg:grid-cols-[1fr_260px]"><div className="h-64 rounded-md bg-[#f6f8fa]" /><div className="h-64 rounded-md bg-[#f6f8fa]" /></div>
+      <div className="grid gap-12 md:grid-cols-3">{[0, 1, 2].map((i) => <div key={i} className="h-40 rounded-md bg-[#f6f8fa]" />)}</div>
     </div>
   );
 }
 
-export default function ResumenPage() {
+export default function InicioPage() {
   return (
     <Suspense fallback={<Skeleton />}>
       <Overview />

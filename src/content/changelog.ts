@@ -7,6 +7,17 @@ export type ChangelogEntry = { date: string; title: string; kind: ChangeKind; it
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-14",
+    title: "Diseño más limpio y denso",
+    kind: "mejora",
+    items: [
+      "Acceso con banda diagonal de color y tarjeta centrada.",
+      "Barra lateral blanca y compacta; cabecera con buscador de productos, ayuda, alertas, ajustes y menú de usuario.",
+      "Inicio con gráfico de actividad de 30 días, indicadores laterales y gráficos de candidatos, ingresos y costes.",
+      "Nueva función daily_radar_stats en la base de datos para los gráficos.",
+    ],
+  },
+  {
+    date: "2026-12-14",
     title: "Panel completo con zona de usuario",
     kind: "nuevo",
     items: [
