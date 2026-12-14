@@ -7,6 +7,16 @@ export type ChangelogEntry = { date: string; title: string; kind: ChangeKind; it
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-14",
+    title: "Nuevo diseño del panel y de la pantalla de acceso",
+    kind: "mejora",
+    items: [
+      "Pantalla de acceso a dos columnas con fondo de color en movimiento.",
+      "Barra lateral de navegación, tarjetas, indicadores de estado y barras de puntuación.",
+      "Registro de cambios en forma de línea de tiempo.",
+    ],
+  },
+  {
+    date: "2026-12-14",
     title: "Documentación en el panel y para agentes de IA",
     kind: "nuevo",
     items: [
