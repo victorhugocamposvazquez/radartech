@@ -44,7 +44,7 @@ Next.js (App Router, TypeScript, Tailwind) en Vercel. Supabase (Postgres, Auth, 
 - `src/lib/radar/ingest.ts`: recogida diaria: proveedor, señales, puntuación.
 - `src/lib/suppliers/`: contrato `SupplierAdapter` y adaptadores (`cj.ts`).
 - `src/lib/supabase/`: `server.ts` (sesión del usuario, respeta RLS) y `admin.ts` (clave secreta, solo servidor).
-- `src/app/(panel)/`: panel privado. `src/app/login/`: acceso. `src/app/api/cron/`: tareas programadas (protegidas con `CRON_SECRET`, definidas en `vercel.json`).
+- `src/app/(panel)/`: panel privado (Resumen `/`, `/radar`, `/cuenta`, `/sistema`, `/cambios`, y `/videos`, `/tiendas`, `/ingresos` por llegar). Componentes comunes en `src/components/`. Usuario y espacio actual: `getPanelSession()` en `src/lib/panel/session.ts`. `src/app/login/`: acceso. `src/app/api/cron/`: tareas programadas (protegidas con `CRON_SECRET`, definidas en `vercel.json`).
 - `src/content/system.ts` y `src/content/changelog.ts`: documentación que muestra el panel.
 - `supabase/migrations/`: cambios de esquema.
 

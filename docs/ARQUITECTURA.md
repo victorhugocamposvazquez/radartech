@@ -11,7 +11,7 @@ Fases de un producto (`products.stage`): `radar`, `testing`, `live`, `affiliate`
 
 ## Estado actual
 
-Hecho: esquema, RLS, motor de puntuación, panel (radar, sistema, cambios), adaptador de CJ Dropshipping y tarea diaria de recogida.
+Hecho: esquema, RLS, motor de puntuación, panel (resumen, radar con filtros, mi cuenta, sistema, cambios), adaptador de CJ Dropshipping y tarea diaria de recogida.
 
 Sin hacer: fuentes de tendencia, anuncios, precio de venta y envío; ascenso automático de fase; generación y publicación de vídeos; tienda; cobro del SaaS.
 

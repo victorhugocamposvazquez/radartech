@@ -7,6 +7,18 @@ export type ChangelogEntry = { date: string; title: string; kind: ChangeKind; it
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-14",
+    title: "Panel completo con zona de usuario",
+    kind: "nuevo",
+    items: [
+      "Zona Mi cuenta: perfil, espacio de trabajo, cambio de contraseña y cierre de sesión en todos los dispositivos.",
+      "Menú de usuario con avatar, cabecera con ruta y aviso de alertas.",
+      "Página de Resumen: indicadores de 30 días, distribución de puntuaciones, puesta en marcha, alertas y decisiones.",
+      "Radar en su propia página, con filtro por fase y búsqueda.",
+      "Barra lateral por secciones y apartados de Vídeos, Tiendas e Ingresos (se activan en los pasos 2 y 3).",
+    ],
+  },
+  {
+    date: "2026-12-14",
     title: "Nuevo diseño del panel y de la pantalla de acceso",
     kind: "mejora",
     items: [
