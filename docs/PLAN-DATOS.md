@@ -71,6 +71,18 @@ Todas con `workspace_id` y RLS, como el resto.
 5. Bandido multibrazo y modelo por atributo.
 6. PostHog y consentimiento en la tienda; APIs de conversión cuando haya anuncios.
 
+## 8. Revisión crítica y mejoras propias
+
+Huecos del plan actual que hay que cubrir:
+
+1. **Arranque en frío.** Al principio no hay resultados propios. Las decisiones del bandido y de la ficha creativa parten de los datos de mercado como punto de partida (prior) y van pesando más nuestros datos a medida que llegan.
+2. **Beneficio real, no margen bruto.** La regla de margen debe calcularse sobre beneficio neto por pedido: coste del producto, envío, comisión de pago, IVA, devoluciones esperadas por categoría y coste de vídeo y anuncios. El motor de puntuación usa hoy el margen bruto y hay que cambiarlo.
+3. **Señal de demanda débil.** El número de tiendas que listan un producto en CJ es una aproximación pobre. Hay que sumarle ventas reales observables (por ejemplo TikTok Shop) cuando se pueda; existen fuentes de pago para eso que solo compensan cuando haya ingresos.
+4. **Etiquetado de contenido con IA.** Las obligaciones de transparencia del Reglamento de IA de la UE se aplican desde el 2 ago 2026, y TikTok exige marcar el contenido generado con IA. Cada vídeo debe guardar si lleva IA y publicarse con su etiqueta. Esto se hace automático, no opcional.
+5. **Estrategia de cuentas.** El alcance orgánico depende de cuentas sanas y coherentes. Propuesta: una cuenta por país y, más adelante, por nicho cuando los datos lo justifiquen; ritmo de publicación limitado y sin conductas que parezcan automatizadas en exceso.
+6. **Validar antes de gastar en vídeo.** Un producto puede probarse primero con una página de venta y vídeo de bajo coste (metraje del proveedor reeditado) antes de invertir en vídeo IA caro.
+7. **Resumen semanal automático.** Informe para Hugo con lo decidido, lo aprendido y el dinero, sin que tenga que entrar al panel.
+
 ## Acciones de Hugo
 
 - Solicitar acceso a Google Trends API: https://developers.google.com/search/apis/trends (botón "Apply for the alpha").
