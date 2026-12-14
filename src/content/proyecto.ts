@@ -74,6 +74,7 @@ export const roadmap: { title: string; text: string; status: RoadmapStatus }[] =
   { title: "Precio, envío y tendencias", text: "Añadir precio de venta, plazos de entrega, búsquedas en Google y anuncios activos para afinar la nota.", status: "siguiente" },
   { title: "Fábrica de vídeos", text: "Generar, publicar y medir vídeos de forma automática en las cuatro redes.", status: "siguiente" },
   { title: "Tienda y afiliados", text: "Plantilla de tienda pensada para convertir, con marca configurable, y enlaces de afiliado.", status: "despues" },
+  { title: "Marketplaces", text: "Vender también los ganadores en Amazon y otros marketplaces, como un canal más. Primero con envío desde proveedores con almacén en Europa y, si el producto vende de forma constante, con stock propio en los almacenes de Amazon.", status: "despues" },
   { title: "Escala y nuevos países", text: "Reinversión automática, anuncios en ganadores y doblaje a otros idiomas.", status: "despues" },
   { title: "Abrir a otros clientes", text: "Ofrecer RadarTech como servicio cuando haya resultados propios que lo respalden.", status: "despues" },
 ];

@@ -7,6 +7,12 @@ export type ChangelogEntry = { date: string; title: string; kind: ChangeKind; it
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-14",
+    title: "Marketplaces en la hoja de ruta",
+    kind: "mejora",
+    items: ["Vender en Amazon y otros marketplaces queda como fase opcional de la hoja de ruta, como un canal de venta más."],
+  },
+  {
+    date: "2026-12-14",
     title: "Página «El proyecto» para todos los públicos",
     kind: "nuevo",
     items: [
