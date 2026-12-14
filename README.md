@@ -21,3 +21,13 @@ Next.js (App Router, TypeScript, Tailwind), Supabase (Postgres) y Vercel.
 npm install
 npm run dev
 ```
+
+## Variables de entorno
+
+Copia `.env.example` a `.env.local` y completa la clave pública de Supabase. En Vercel están definidas en el proyecto `radartech`.
+
+## Pruebas
+
+```bash
+npm test
+```
