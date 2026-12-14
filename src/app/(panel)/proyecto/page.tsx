@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Card, SectionTitle } from "@/components/ui";
-import { differentiators, glossary, markets, pitch, problem, revenue, roadmap, safeguards, steps, type RoadmapStatus } from "@/content/proyecto";
+import { dataLoop, differentiators, glossary, markets, pitch, problem, revenue, roadmap, safeguards, steps, type RoadmapStatus } from "@/content/proyecto";
 
 export const metadata: Metadata = { title: "El proyecto · RadarTech" };
 
@@ -32,6 +32,7 @@ function Section({ id, eyebrow, title, intro, children }: { id: string; eyebrow:
 const NAV = [
   ["problema", "El problema"],
   ["como-funciona", "Cómo funciona"],
+  ["datos", "El cerebro de datos"],
   ["diferencias", "Qué lo hace distinto"],
   ["ingresos", "De dónde sale el dinero"],
   ["hoja-de-ruta", "En qué punto estamos"],
@@ -113,6 +114,25 @@ export default function ProyectoPage() {
         <p className={`text-sm ${muted}`}>
           Así se ve el embudo en la práctica: miles de productos vigilados → decenas con buena nota → unos pocos con vídeos que funcionan → los ganadores a la venta.
         </p>
+      </Section>
+
+      <Section id="datos" eyebrow="El cerebro" title="Los datos deciden qué vídeos se crean" intro={dataLoop.intro}>
+        <Card className="p-5 sm:p-6">
+          <ol className="grid gap-6 md:grid-cols-5 md:gap-4">
+            {dataLoop.stages.map((st, i) => (
+              <li key={st.title} className="relative">
+                <div className="flex items-center gap-2">
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-50 text-xs font-bold text-brand-700">{i + 1}</span>
+                  {i < dataLoop.stages.length - 1 && <span className="hidden h-px flex-1 bg-gradient-to-r from-brand-500/40 to-transparent md:block" aria-hidden="true" />}
+                  {i === dataLoop.stages.length - 1 && <span className="hidden text-xs font-medium text-brand-600 md:block" aria-hidden="true">↺ vuelve al 1</span>}
+                </div>
+                <p className="mt-3 text-sm font-semibold text-[#1a1f36]">{st.title}</p>
+                <p className={`mt-1 text-sm leading-relaxed ${muted}`}>{st.text}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 rounded-md bg-[#f6f8fa] px-4 py-3 text-sm text-[#414552]">{dataLoop.note}</p>
+        </Card>
       </Section>
 
       <Section id="diferencias" eyebrow="Ventajas" title="Qué lo hace distinto">

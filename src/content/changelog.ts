@@ -7,6 +7,15 @@ export type ChangelogEntry = { date: string; title: string; kind: ChangeKind; it
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-14",
+    title: "Plan de datos: los datos deciden qué vídeos se crean",
+    kind: "nuevo",
+    items: [
+      "Nuevo plan en docs/PLAN-DATOS.md: fuentes de mercado, ficha creativa automática, variantes como experimento, medición hasta el beneficio y aprendizaje por atributo.",
+      "Nueva sección «El cerebro de datos» y fase en la hoja de ruta de la página El proyecto.",
+    ],
+  },
+  {
+    date: "2026-12-14",
     title: "Marketplaces en la hoja de ruta",
     kind: "mejora",
     items: ["Vender en Amazon y otros marketplaces queda como fase opcional de la hoja de ruta, como un canal de venta más."],

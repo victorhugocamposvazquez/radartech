@@ -9,6 +9,8 @@
 
 Marketplaces (decisión de Hugo, 14 dic 2026): Amazon y similares serán un canal de venta más, detrás de su adaptador. Primero en dropshipping con proveedores con almacén en la UE (somos vendedor registrado, nuestro nombre en albaranes, devoluciones propias, responsable UE por GPSR); si un producto vende de forma constante, se compra stock para FBA. Es una fase posterior a la tienda propia.
 
+Plan de datos: ver `docs/PLAN-DATOS.md`. Los datos de mercado y los resultados propios generan la ficha creativa de cada vídeo; cada vídeo es un experimento con atributos etiquetados.
+
 Fases de un producto (`products.stage`): `radar`, `testing`, `live`, `affiliate`, `retired`, `blocked`. Cada cambio de fase automático se registra en `decisions`.
 
 ## Estado actual

@@ -18,7 +18,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 # RadarTech: guía para agentes de IA
 
-Lee esto antes de tocar nada. El detalle está en `docs/ARQUITECTURA.md`.
+Lee esto antes de tocar nada. El detalle está en `docs/ARQUITECTURA.md` y el plan de datos en `docs/PLAN-DATOS.md`.
 
 ## Qué es
 

@@ -44,6 +44,18 @@ export const steps = [
   },
 ];
 
+export const dataLoop = {
+  intro: "La mayoría usa los datos para saber si un vídeo ha funcionado. RadarTech los usa antes, para decidir qué vídeo crear. Cada vídeo es un experimento diseñado con lo que ya sabemos, y su resultado mejora el siguiente.",
+  stages: [
+    { title: "Escuchar al mercado", text: "Anuncios que la competencia mantiene semanas (señal de que les son rentables), reseñas y comentarios de clientes, búsquedas en Google y sonidos en tendencia." },
+    { title: "Diseñar el vídeo", text: "Con esos datos se genera una ficha creativa: ángulo, ganchos, formato, guion, música y país. Cada decisión dice de qué dato sale." },
+    { title: "Probar variantes", text: "De cada ficha salen varias versiones que cambian una sola cosa (por ejemplo, el gancho) para saber exactamente qué funciona." },
+    { title: "Medir hasta el beneficio", text: "Cada vídeo lleva su propio enlace: se sabe qué vídeo trajo cada visita, compra y devolución, y cuánto dejó por euro invertido." },
+    { title: "Aprender y repetir", text: "El sistema da más difusión a lo que gana y aprende qué ganchos, formatos y ángulos funcionan por categoría y país. Eso alimenta la siguiente ficha." },
+  ],
+  note: "Lo aprendido no se queda en los vídeos: los mismos ángulos ganadores se usan en la página de la tienda, en los anuncios y en los títulos de Amazon.",
+};
+
 export const differentiators = [
   { title: "Decide con datos, no con gustos", text: "Ninguna persona aprueba productos. Entran, suben y se retiran según reglas y números que se pueden ver y ajustar en el panel." },
   { title: "Prueba antes de gastar", text: "Los vídeos en redes son gratuitos. Primero se comprueba el interés y solo después se invierte dinero." },
@@ -72,6 +84,7 @@ export const roadmap: { title: string; text: string; status: RoadmapStatus }[] =
   { title: "Radar de productos", text: "Motor de puntuación y recogida diaria automática. Conexión con el proveedor CJ Dropshipping preparada.", status: "hecho" },
   { title: "Primeros datos reales", text: "Activar la conexión con el proveedor y acumular una semana de historial para medir crecimiento.", status: "en_marcha" },
   { title: "Precio, envío y tendencias", text: "Añadir precio de venta, plazos de entrega, búsquedas en Google y anuncios activos para afinar la nota.", status: "siguiente" },
+  { title: "Cerebro de datos", text: "Medir cada vídeo hasta el beneficio y usar los datos del mercado y los resultados propios para decidir qué vídeos crear.", status: "siguiente" },
   { title: "Fábrica de vídeos", text: "Generar, publicar y medir vídeos de forma automática en las cuatro redes.", status: "siguiente" },
   { title: "Tienda y afiliados", text: "Plantilla de tienda pensada para convertir, con marca configurable, y enlaces de afiliado.", status: "despues" },
   { title: "Marketplaces", text: "Vender también los ganadores en Amazon y otros marketplaces, como un canal más. Primero con envío desde proveedores con almacén en Europa y, si el producto vende de forma constante, con stock propio en los almacenes de Amazon.", status: "despues" },
