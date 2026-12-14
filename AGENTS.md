@@ -20,7 +20,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 Lee esto antes de tocar nada. Vale para cualquier agente (Claude, Codex, Gemini, Cursor, Copilot u otros). Documentación en español; English readers: same rules apply.
 
-Orden de lectura: este archivo → `docs/ESTADO.md` (en qué punto estamos) → `docs/ARQUITECTURA.md` → `docs/PLAN-DATOS.md` → `docs/DECISIONES.md` → `docs/DESARROLLO.md`.
+Orden de lectura: este archivo → `docs/ESTADO.md` (en qué punto estamos) → `docs/ARQUITECTURA.md` → `docs/PLAN-DATOS.md` → `docs/PROYECCION.md` → `docs/DECISIONES.md` → `docs/DESARROLLO.md`.
 
 ## Qué es
 

@@ -13,6 +13,7 @@ Reglas clave: el sistema decide por reglas (sin aprobaciones manuales); todo ser
 
 - [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md): flujo de negocio, modelo de datos, puntuación, adaptadores, infraestructura.
 - [docs/PLAN-DATOS.md](docs/PLAN-DATOS.md): bucle datos → vídeo → datos y medición hasta el beneficio.
+- [docs/PROYECCION.md](docs/PROYECCION.md): gastos y beneficios previstos por fase, con estadísticas del sector.
 - [docs/DECISIONES.md](docs/DECISIONES.md): decisiones tomadas y su motivo.
 
 ## Operación

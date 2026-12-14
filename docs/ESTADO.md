@@ -12,6 +12,7 @@ Cimientos y radar construidos y desplegados; el radar aún no recoge datos reale
 - Motor de puntuación (`src/lib/radar/score.ts`) con pruebas.
 - Adaptador de CJ Dropshipping y tarea diaria `/api/cron/radar` (05:00 UTC). **Sin probar contra el API real.**
 - Panel en https://radartech-ivory.vercel.app: acceso, Inicio, Radar, El proyecto (no técnico), Mi cuenta, Sistema, Cambios. Vídeos, Tiendas e Ingresos marcados "Pronto".
+- Proyección de gastos y beneficios por fase en `docs/PROYECCION.md` (escenarios con estadísticas del sector; recalcular con datos reales).
 - Documentación: `AGENTS.md`, `docs/*`, `llms.txt`, contenido del panel en `src/content/`.
 
 ## Bloqueos (dependen de Hugo)
@@ -30,7 +31,7 @@ Comprobado en Vercel el 14 dic 2026: solo existen `CRON_SECRET`, `NEXT_PUBLIC_SU
 2. **Margen neto** en vez de bruto en el motor de puntuación (envío, comisiones, IVA, devoluciones, coste de vídeo).
 3. Fuentes de precio de venta y plazo de envío (hoy ningún producto puede ser elegible, a propósito).
 4. Ingesta de Meta Ad Library (señal "anuncios").
-5. Ascenso automático de fase y registro en `decisions`.
+5. Ascenso automático de fase y registro en `decisions`, con las reglas de gasto propuestas en `docs/PROYECCION.md` §6.
 6. Fichas creativas y generación de vídeo (Higgsfield como primer adaptador), con etiqueta obligatoria de contenido IA.
 7. Plantilla de tienda y adaptador de motor de tienda.
 8. Cerrar el registro abierto del login cuando ya no haga falta (hoy cualquiera puede crear cuenta, aunque sin espacio de trabajo no ve datos).

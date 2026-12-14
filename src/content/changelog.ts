@@ -7,6 +7,15 @@ export type ChangelogEntry = { date: string; title: string; kind: ChangeKind; it
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-14",
+    title: "Proyección de gastos y beneficios por fase",
+    kind: "nuevo",
+    items: [
+      "Nuevo docs/PROYECCION.md: estadísticas del sector, economía de un pedido, tres escenarios (pesimista, base, optimista) y gasto por fase.",
+      "Propuesta de reglas de gasto: tope fijo, subir de fase solo si se paga sola y parada tras 3 meses sin cubrir costes.",
+    ],
+  },
+  {
+    date: "2026-12-14",
     title: "Documentación para cualquier agente, también externo",
     kind: "infra",
     items: [
