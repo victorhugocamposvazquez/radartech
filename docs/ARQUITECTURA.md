@@ -60,4 +60,4 @@ CJ Dropshipping: API 2.0, endpoint `product/listV2`, cabecera `CJ-Access-Token`,
 
 ## Migraciones
 
-`supabase/migrations/` contiene desde la 0003. Las dos primeras (`radar_core_schema` y `multi_tenant_workspaces`) se aplicaron directamente al proyecto y falta volcarlas a archivo.
+`supabase/migrations/` contiene todas las migraciones en orden (0001 a 0005). Para montar un proyecto nuevo de Supabase basta con aplicarlas en ese orden.
