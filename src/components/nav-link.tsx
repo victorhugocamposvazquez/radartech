@@ -22,6 +22,7 @@ export function NavLink({ href, children, soon = false }: { href: string; childr
 
 const TITLES: [string, string][] = [
   ["/radar", "Radar"],
+  ["/proyecto", "El proyecto"],
   ["/videos", "Vídeos"],
   ["/tiendas", "Tiendas"],
   ["/ingresos", "Ingresos"],

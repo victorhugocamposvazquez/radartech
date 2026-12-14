@@ -7,6 +7,15 @@ export type ChangelogEntry = { date: string; title: string; kind: ChangeKind; it
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-14",
+    title: "Página «El proyecto» para todos los públicos",
+    kind: "nuevo",
+    items: [
+      "Nueva sección /proyecto en el menú: qué es RadarTech, el problema que resuelve, los cuatro pasos, ventajas, fuentes de ingresos, países, hoja de ruta, riesgos y glosario.",
+      "Escrita sin tecnicismos; el contenido vive en src/content/proyecto.ts.",
+    ],
+  },
+  {
+    date: "2026-12-14",
     title: "Base de datos en la cuenta propia de RadarTech",
     kind: "infra",
     items: [

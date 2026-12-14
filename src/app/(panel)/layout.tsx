@@ -13,6 +13,7 @@ const GROUPS = [
     items: [
       { href: "/", label: "Inicio", icon: <IconHome /> },
       { href: "/radar", label: "Radar", icon: <IconRadar /> },
+      { href: "/proyecto", label: "El proyecto", icon: <IconBook /> },
     ],
   },
   {
