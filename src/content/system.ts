@@ -6,7 +6,7 @@ export type Status = "activo" | "pendiente" | "previsto";
 export const services: { name: string; role: string; detail: string; status: Status }[] = [
   { name: "GitHub", role: "Código", detail: "Repositorio victorhugocamposvazquez/radartech, rama main.", status: "activo" },
   { name: "Vercel", role: "Alojamiento y tareas programadas", detail: "Proyecto radartech (equipo DEV TEAM). Publica cada cambio de main.", status: "activo" },
-  { name: "Supabase", role: "Base de datos y acceso de usuarios", detail: "Proyecto radartech, región eu-west-1 (Irlanda).", status: "activo" },
+  { name: "Supabase", role: "Base de datos y acceso de usuarios", detail: "Proyecto radartech (ref bjckctgihaziilzvjzeq) en la cuenta propia de RadarTech.", status: "activo" },
   { name: "CJ Dropshipping", role: "Proveedor: catálogo y señales del radar", detail: "API 2.0, una llamada por segundo. Falta la clave del API.", status: "pendiente" },
   { name: "Banco Central Europeo", role: "Cambio de dólar a euro", detail: "Tipo de cambio diario público, sin clave.", status: "activo" },
   { name: "Higgsfield", role: "Generador de vídeo", detail: "Primer generador previsto para el paso 2.", status: "previsto" },

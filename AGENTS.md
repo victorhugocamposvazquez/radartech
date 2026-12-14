@@ -52,7 +52,7 @@ Next.js (App Router, TypeScript, Tailwind) en Vercel. Supabase (Postgres, Auth, 
 
 - Se trabaja directamente en `main`; Vercel publica cada push.
 - Antes de subir: `npm test`, `npm run lint` y `npm run build`.
-- Cambios de esquema: archivo nuevo numerado en `supabase/migrations/` y aplicarlo al proyecto de Supabase `radartech` (ref `canzifdkbupkbezndhar`).
+- Cambios de esquema: archivo nuevo numerado en `supabase/migrations/` y aplicarlo al proyecto de Supabase `radartech` (ref `bjckctgihaziilzvjzeq`, cuenta propia de RadarTech).
 - Comentarios, textos de interfaz y mensajes de commit en español.
 - **Al terminar un cambio**: añade una entrada arriba en `src/content/changelog.ts`, y actualiza `src/content/system.ts` si cambian servicios, variables, tareas o señales. Actualiza `docs/ARQUITECTURA.md` si cambia el diseño.
 - Los secretos van en variables de entorno de Vercel. Nunca en el repo.

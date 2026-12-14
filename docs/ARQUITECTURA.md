@@ -55,7 +55,7 @@ CJ Dropshipping: API 2.0, endpoint `product/listV2`, cabecera `CJ-Access-Token`,
 
 - GitHub `victorhugocamposvazquez/radartech`, rama `main`.
 - Vercel: proyecto `radartech`, equipo DEV TEAM, https://radartech-ivory.vercel.app.
-- Supabase: proyecto `radartech`, ref `canzifdkbupkbezndhar`, eu-west-1.
+- Supabase: proyecto `radartech`, ref `bjckctgihaziilzvjzeq`, en la cuenta propia de RadarTech (antes estuvo en la organización Gradiox, ref `canzifdkbupkbezndhar`, ya en desuso).
 - Variables de entorno: ver `.env.example` y la página Sistema del panel.
 
 ## Migraciones

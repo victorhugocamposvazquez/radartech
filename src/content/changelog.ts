@@ -7,6 +7,16 @@ export type ChangelogEntry = { date: string; title: string; kind: ChangeKind; it
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-14",
+    title: "Base de datos en la cuenta propia de RadarTech",
+    kind: "infra",
+    items: [
+      "Nuevo proyecto de Supabase (ref bjckctgihaziilzvjzeq) en una cuenta dedicada, fuera de Gradiox.",
+      "Migraciones 0001 a 0005 aplicadas; el panel apunta ya a la nueva base de datos.",
+      "Los usuarios deben registrarse de nuevo: las cuentas del proyecto antiguo no se trasladan.",
+    ],
+  },
+  {
+    date: "2026-12-14",
     title: "Diseño más limpio y denso",
     kind: "mejora",
     items: [
