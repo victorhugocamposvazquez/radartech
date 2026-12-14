@@ -15,3 +15,44 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+# RadarTech: guía para agentes de IA
+
+Lee esto antes de tocar nada. El detalle está en `docs/ARQUITECTURA.md`.
+
+## Qué es
+
+Sistema autónomo de venta online (dropshipping y afiliados). Detecta productos con señales tempranas de demanda, genera y publica vídeos, y decide con datos qué productos pasan a tienda. Está pensado para venderse después como SaaS con cobro por uso.
+
+## Principios que no se negocian
+
+1. **Decide el sistema, no una persona.** Los productos entran, ascienden y se retiran por reglas y umbrales (tabla `rules`). No añadas pasos de aprobación manual.
+2. **Todo es intercambiable.** Cada servicio externo (proveedor, generador de vídeo, motor de tienda, red social, afiliados) va detrás de un adaptador con una interfaz común y una fila en `providers`. Nunca acoples la lógica a un proveedor concreto.
+3. **Multicliente desde el origen.** Toda tabla de datos lleva `workspace_id` y RLS por pertenencia. Cualquier tabla nueva también.
+4. **Multitienda.** Productos, vídeos y ventas pueden pertenecer a varias tiendas; la marca de cada tienda es configuración, no código.
+5. **Sin datos inventados.** Una señal que falta es `null` y puntúa cero. No pongas valores por defecto que parezcan datos reales, ni en código ni en la base de datos.
+6. **Filtros de riesgo automáticos.** Categorías reguladas, marcas registradas y productos sin CE quedan fuera por regla.
+7. **Vídeos de terceros no se reutilizan.** Solo metraje de proveedor con permiso (`videos.rights_ok`) o generado.
+
+## Stack
+
+Next.js (App Router, TypeScript, Tailwind) en Vercel. Supabase (Postgres, Auth, RLS). Pruebas con Vitest. Ojo al aviso de arriba: esta versión de Next tiene cambios (por ejemplo `src/proxy.ts` en lugar de middleware, y `cacheComponents` activado, que obliga a envolver en `<Suspense>` lo que lee datos por petición).
+
+## Mapa del código
+
+- `src/lib/radar/score.ts`: motor de puntuación (función pura).
+- `src/lib/radar/ingest.ts`: recogida diaria: proveedor, señales, puntuación.
+- `src/lib/suppliers/`: contrato `SupplierAdapter` y adaptadores (`cj.ts`).
+- `src/lib/supabase/`: `server.ts` (sesión del usuario, respeta RLS) y `admin.ts` (clave secreta, solo servidor).
+- `src/app/(panel)/`: panel privado. `src/app/login/`: acceso. `src/app/api/cron/`: tareas programadas (protegidas con `CRON_SECRET`, definidas en `vercel.json`).
+- `src/content/system.ts` y `src/content/changelog.ts`: documentación que muestra el panel.
+- `supabase/migrations/`: cambios de esquema.
+
+## Cómo trabajar
+
+- Se trabaja directamente en `main`; Vercel publica cada push.
+- Antes de subir: `npm test`, `npm run lint` y `npm run build`.
+- Cambios de esquema: archivo nuevo numerado en `supabase/migrations/` y aplicarlo al proyecto de Supabase `radartech` (ref `canzifdkbupkbezndhar`).
+- Comentarios, textos de interfaz y mensajes de commit en español.
+- **Al terminar un cambio**: añade una entrada arriba en `src/content/changelog.ts`, y actualiza `src/content/system.ts` si cambian servicios, variables, tareas o señales. Actualiza `docs/ARQUITECTURA.md` si cambia el diseño.
+- Los secretos van en variables de entorno de Vercel. Nunca en el repo.

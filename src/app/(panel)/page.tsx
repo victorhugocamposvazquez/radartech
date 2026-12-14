@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { logout } from "@/app/login/actions";
 import { createClient } from "@/lib/supabase/server";
 
 const STAGES = [
@@ -30,16 +29,8 @@ async function PanelContent() {
   const radar = (products ?? []).filter((p) => p.stage === "radar" || p.stage === "testing").slice(0, 25);
 
   return (
-    <main className="mx-auto max-w-5xl space-y-10 p-6 sm:p-10">
-      <header className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">RadarTech</h1>
-          {hasAccess && <p className="text-sm text-neutral-500">{workspaces![0].name}</p>}
-        </div>
-        <form action={logout}>
-          <button className="rounded-md border border-neutral-300 px-3 py-1.5 text-sm dark:border-neutral-700">Salir</button>
-        </form>
-      </header>
+    <div className="space-y-10">
+      {hasAccess && <p className="text-sm text-neutral-500">{workspaces![0].name}</p>}
 
       {!hasAccess ? (
         <p role="status" className="rounded-md border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
@@ -116,7 +107,7 @@ async function PanelContent() {
           </section>
         </>
       )}
-    </main>
+    </div>
   );
 }
 
