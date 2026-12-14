@@ -1,0 +1,1 @@
+Las instrucciones para agentes de este repositorio están en `AGENTS.md` (raíz). Léelo entero antes de proponer cambios, y `docs/ESTADO.md` para saber en qué punto está el proyecto. Textos, comentarios y commits en español.

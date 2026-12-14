@@ -7,6 +7,16 @@ export type ChangelogEntry = { date: string; title: string; kind: ChangeKind; it
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-14",
+    title: "Documentación para cualquier agente, también externo",
+    kind: "infra",
+    items: [
+      "README como punto de entrada, llms.txt e instrucciones para Gemini y Copilot que remiten a AGENTS.md.",
+      "Nuevos docs/ESTADO.md (hecho, pendiente y bloqueos), docs/DECISIONES.md (decisiones con fecha y motivo) y docs/DESARROLLO.md (instalación, variables, migraciones, despliegue).",
+      "AGENTS.md obliga a mantener esta documentación al día en cada cambio.",
+    ],
+  },
+  {
+    date: "2026-12-14",
     title: "Plan de datos: los datos deciden qué vídeos se crean",
     kind: "nuevo",
     items: [

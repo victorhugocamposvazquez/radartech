@@ -18,7 +18,9 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 # RadarTech: guía para agentes de IA
 
-Lee esto antes de tocar nada. El detalle está en `docs/ARQUITECTURA.md` y el plan de datos en `docs/PLAN-DATOS.md`.
+Lee esto antes de tocar nada. Vale para cualquier agente (Claude, Codex, Gemini, Cursor, Copilot u otros). Documentación en español; English readers: same rules apply.
+
+Orden de lectura: este archivo → `docs/ESTADO.md` (en qué punto estamos) → `docs/ARQUITECTURA.md` → `docs/PLAN-DATOS.md` → `docs/DECISIONES.md` → `docs/DESARROLLO.md`.
 
 ## Qué es
 
@@ -54,5 +56,6 @@ Next.js (App Router, TypeScript, Tailwind) en Vercel. Supabase (Postgres, Auth, 
 - Antes de subir: `npm test`, `npm run lint` y `npm run build`.
 - Cambios de esquema: archivo nuevo numerado en `supabase/migrations/` y aplicarlo al proyecto de Supabase `radartech` (ref `bjckctgihaziilzvjzeq`, cuenta propia de RadarTech).
 - Comentarios, textos de interfaz y mensajes de commit en español.
-- **Al terminar un cambio**: añade una entrada arriba en `src/content/changelog.ts`, y actualiza `src/content/system.ts` si cambian servicios, variables, tareas o señales. Actualiza `docs/ARQUITECTURA.md` si cambia el diseño.
+- **Documentación obligatoria en cada cambio** (regla de Hugo: cualquier agente, también externo, debe poder continuar el trabajo sin preguntar). Al terminar: entrada arriba en `src/content/changelog.ts`; `docs/ESTADO.md` al día (hecho, pendiente, bloqueos); `docs/DECISIONES.md` si se decidió algo; `src/content/system.ts` si cambian servicios, variables, tareas o señales; `docs/ARQUITECTURA.md` o `docs/PLAN-DATOS.md` si cambia el diseño; hoja de ruta de `src/content/proyecto.ts` si cambia una fase. Lista completa en `docs/DESARROLLO.md`.
+- **Proactividad**: Hugo no quiere ser el arquitecto. Propón el método completo, señala carencias y cuestiona el plan cuando haya algo mejor (ver `docs/DECISIONES.md`).
 - Los secretos van en variables de entorno de Vercel. Nunca en el repo.

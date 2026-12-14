@@ -1,0 +1,23 @@
+# RadarTech
+
+> Sistema autónomo de venta online: radar de productos con señales tempranas de demanda, vídeos generados a partir de datos, y decisión automática de qué se vende en tienda propia, afiliados o marketplaces. Multicliente (pensado como SaaS). Next.js 16 + Supabase + Vercel. Documentación en español.
+
+Reglas clave: el sistema decide por reglas (sin aprobaciones manuales); todo servicio externo va detrás de un adaptador intercambiable; toda tabla lleva workspace_id y RLS; nunca se inventan datos (lo que falta es null); se trabaja directamente en la rama main; cada cambio actualiza la documentación.
+
+## Empieza aquí
+
+- [AGENTS.md](AGENTS.md): reglas obligatorias para agentes, mapa del código y forma de trabajar.
+- [docs/ESTADO.md](docs/ESTADO.md): estado actual, bloqueos y siguientes pasos.
+
+## Diseño
+
+- [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md): flujo de negocio, modelo de datos, puntuación, adaptadores, infraestructura.
+- [docs/PLAN-DATOS.md](docs/PLAN-DATOS.md): bucle datos → vídeo → datos y medición hasta el beneficio.
+- [docs/DECISIONES.md](docs/DECISIONES.md): decisiones tomadas y su motivo.
+
+## Operación
+
+- [docs/DESARROLLO.md](docs/DESARROLLO.md): instalación, variables de entorno, migraciones, despliegue, pruebas.
+- [supabase/migrations/](supabase/migrations/): esquema de base de datos en orden.
+- [src/content/changelog.ts](src/content/changelog.ts): registro de cambios (se muestra en el panel).
+- [src/content/system.ts](src/content/system.ts): servicios, variables, tareas y señales (se muestra en el panel).
