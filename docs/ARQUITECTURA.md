@@ -7,6 +7,8 @@
 3. **Tienda o afiliado.** Si los vídeos superan los umbrales de retención y clics, el producto pasa a una tienda (margen alto) o se monetiza con enlace de afiliado (margen bajo).
 4. **Escala.** Se reinvierte un porcentaje fijo del beneficio (`budget.reinvest_pct`) en lo que ya funcionó. Lo que no rinde en el plazo se retira solo.
 
+Marketplaces (decisión de Hugo, 14 dic 2026): Amazon y similares serán un canal de venta más, detrás de su adaptador. Primero en dropshipping con proveedores con almacén en la UE (somos vendedor registrado, nuestro nombre en albaranes, devoluciones propias, responsable UE por GPSR); si un producto vende de forma constante, se compra stock para FBA. Es una fase posterior a la tienda propia.
+
 Fases de un producto (`products.stage`): `radar`, `testing`, `live`, `affiliate`, `retired`, `blocked`. Cada cambio de fase automático se registra en `decisions`.
 
 ## Estado actual
