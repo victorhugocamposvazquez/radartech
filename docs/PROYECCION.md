@@ -105,6 +105,60 @@ Los beneficios son antes de IRPF o Impuesto de Sociedades.
 
 Solo con resultados propios que lo respalden (escenario base u optimista sostenido 6 meses). Sin proyección hasta entonces: depende del precio por uso y de si el radar compartido funciona con varios clientes.
 
+## 4b. Con anuncios de pago
+
+Añadido el 14 dic 2026 a petición de Hugo ("con Ads ya me puedes hacer escenarios más reales"). Sustituye a la reinversión simple del 50 % de la fase 3.
+
+### Datos de anuncios (España y comercio online)
+
+| Dato | Valor | Fuente |
+| --- | --- | --- |
+| CPM de Meta en España (mediana dic 2025–nov 2026) | 9,94 € (5,78 € en enero; 15,67 € en junio; 14,76 € en noviembre) | Superads, más de 3.000 M$ de gasto |
+| Coste por compra en Meta, España | 67–96 € según el mes | Superads |
+| Meta, tiendas con pedido medio < 50 $ (electrónica, hogar) | CTR 1,5–1,9 %; conversión 2,8–3,0 %; coste por cliente 15–16 $; ROAS 2,0x | Lebesgue (mediana) |
+| Meta, pedido medio 50–100 $ (electrónica, hogar) | Coste por cliente 17,5–17,8 $; ROAS 2,7–2,9x | Lebesgue (mediana) |
+| CPM de TikTok Ads en España | 3,20–6,80 $ (CPC 0,25–0,65 $) | Stackmatix (2026) |
+
+Coste por pedido = CPM ÷ (1.000 × CTR × conversión).
+
+| Escenario | CPM | CTR | Conversión | Coste por pedido | ROAS |
+| --- | --- | --- | --- | --- | --- |
+| Pesimista (media de España) | 12 € | 1,0 % | 1,5 % | 80 € | 0,4x |
+| Base | 10 € | 1,5 % | 2,0 % | 33 € | 1,0x |
+| Optimista (tiendas buenas de Lebesgue) | 8 € | 1,9 % | 3,0 % | 14 € | 2,5x |
+
+**ROAS de equilibrio: 2,2x.** Con un producto de 34,90 € el margen es 15,66 €, así que cada pedido pagado debe costar menos de eso. Solo el escenario optimista lo consigue, y por poco. Si se encendieran anuncios en todo sin filtro, la fase 2 perdería unos 300–480 € al mes en los escenarios pesimista y base.
+
+### Qué cambia el resultado: tres palancas
+
+1. **Packs para subir el pedido medio.** Un pack de 2 unidades a 54,90 € deja 24,24 € de margen (coste 18 €). Las referencias de Lebesgue muestran que el ROAS sube de 2,0x a 2,7–2,9x al pasar de menos de 50 $ a 50–100 $ de pedido medio.
+2. **Anunciar solo vídeos que ya vendieron en orgánico.** Son el producto y la creatividad ya probados, lo que mejora CTR y conversión frente a la media.
+3. **Prueba con tope y apagado automático.** Cada ganador recibe 150 € de prueba. Sigue solo si el coste por pedido queda por debajo del 70 % del margen (unos 17 € con pack). Si no, se apaga y la pérdida queda limitada a esos 150 €.
+
+### Resultado mensual con anuncios (orgánico + anuncios, ya restados los gastos fijos)
+
+Supuestos: los ganadores que pasan la prueba consiguen un coste por pedido de 14–18 €, en línea con las medianas de Lebesgue. Al subir el presupuesto, el coste por pedido empeora.
+
+| Fase | Escenario | Ganadores con anuncios | Gasto en anuncios | Pedidos/mes | Facturación | Beneficio mensual |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2 (meses 5–8) | Pesimista | ninguno pasa la prueba; no se llega a la fase 2 | 0 € | — | — | igual que sin anuncios |
+| 2 | Base | 1 de 2 (20 €/día), coste por pedido 16 € | 750 € | 68 | 3.133 € | **+229 €** (antes +70 €) |
+| 2 | Optimista | 2 de 2 (30 €/día), coste por pedido 14 € | 1.800 € | 369 | 15.458 € | **+4.675 €** (antes +3.358 €) |
+| 3 (meses 9–18) | Base | 3 de 4 (30 €/día), coste por pedido 18 € | 2.850 € | 257 | 11.969 € | **+1.462 €** (antes +472 €) |
+| 3 | Optimista | 6 (50 €/día), coste por pedido 16 € | 9.000 € | 1.282 | 55.982 € | **+14.910 €** (antes +14.078 €) |
+
+Lectura:
+
+- Los anuncios **multiplican la facturación**, de 3 a 4 veces en el escenario base, pero **el beneficio crece menos**, porque cada pedido pagado deja 6–10 € y no 15–24 €. Es el patrón del sector: un margen neto del 10–20 %.
+- **El riesgo en dinero sube.** En la fase 3 se mueven 3.000–9.000 € al mes en anuncios. El dinero debe salir del beneficio ya cobrado, nunca de una aportación de Hugo.
+- **Los anuncios solo funcionan si el orgánico ha encontrado ganadores.** Sin ganadores no hay nada que anunciar con beneficio.
+
+### Requisitos antes del primer euro en anuncios
+
+- Medición de conversiones desde el servidor (Meta Conversions API y TikTok Events API) y consentimiento de cookies: sin ellos, el algoritmo no aprende y no podemos calcular el coste por pedido.
+- **Fase de aprendizaje de Meta**: necesita unas 50 conversiones por semana por conjunto de anuncios para optimizar bien. Con 5–10 € al día por producto no se alcanza nunca. Mejor una sola campaña de catálogo (Advantage+) que agrupe todos los ganadores, con unos 20 € al día en total, que un presupuesto pequeño para cada uno.
+- Conciliación diaria: gasto en la plataforma frente a pedidos reales de la tienda, porque las plataformas tienden a atribuirse más ventas de las reales.
+
 ## 5. Lectura honesta
 
 - **Pérdida máxima prevista**: unos 700–1.000 € (fase 1 completa en el escenario pesimista más la construcción). Es el coste de comprobar si el método funciona, y está limitado por reglas.
@@ -120,6 +174,10 @@ Solo con resultados propios que lo respalden (escenario base u optimista sosteni
 | `phase.advance_min_margin` | Margen orgánico ≥ gastos fijos durante 2 meses seguidos | Subir de fase solo si se paga sola. |
 | `phase.stop_after_months` | 3 meses en fase 1 sin cubrir el 50 % de los fijos | Parar y revisar el método antes de seguir perdiendo. |
 | `ads.max_cpa_ratio` | Coste por compra ≤ 70 % del margen por pedido | No anunciar con pérdida. |
+| `ads.test_budget` | 150 € por ganador | Prueba de anuncios con pérdida máxima conocida. |
+| `ads.require_organic_sales` | Al menos 3 ventas orgánicas atribuidas al vídeo | Solo se anuncia lo ya validado. |
+| `ads.min_aov` | 45 € (pack o venta adicional) | Por debajo, el ROAS de equilibrio es inalcanzable con las medianas del sector. |
+| `ads.max_monthly_spend` | ≤ beneficio cobrado del mes anterior | Los anuncios se pagan con ventas, nunca con aportaciones. |
 | `budget.reinvest_pct` | 50 % | Reinversión en lo que ya funciona. |
 
 ## 7. Cuándo se recalcula
@@ -131,6 +189,10 @@ Solo con resultados propios que lo respalden (escenario base u optimista sosteni
 El objetivo es que esta página la genere el panel (sección Ingresos) con los datos reales en lugar de supuestos.
 
 ## Fuentes
+
+- Superads, CPM y coste por compra en Meta, España: https://www.superads.ai/facebook-ads-costs/cpm-cost-per-mille/spain y https://www.superads.ai/facebook-ads-costs/cost-per-purchase/spain
+- Lebesgue, Meta por sector y pedido medio: https://lebesgue.io/facebook-ads/meta-ads-benchmarks-by-industry-and-aov
+- Stackmatix, coste de TikTok Ads por país: https://stackmatix.com/blog/tiktok-ads-cost-by-country-2026
 
 - TrueProfit, márgenes de dropshipping: https://trueprofit.io/dropshipping-profit-margin
 - TrueProfit, tasa de éxito: https://trueprofit.io/blog/dropshipping-success-rate

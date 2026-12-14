@@ -12,6 +12,7 @@ export const changelog: ChangelogEntry[] = [
     items: [
       "Nuevo docs/PROYECCION.md: estadísticas del sector, economía de un pedido, tres escenarios (pesimista, base, optimista) y gasto por fase.",
       "Propuesta de reglas de gasto: tope fijo, subir de fase solo si se paga sola y parada tras 3 meses sin cubrir costes.",
+      "Escenarios con anuncios de pago (Meta y TikTok, datos de España): packs para subir el pedido medio, prueba de 150 € por ganador y apagado automático.",
     ],
   },
   {

@@ -12,7 +12,7 @@ Cimientos y radar construidos y desplegados; el radar aún no recoge datos reale
 - Motor de puntuación (`src/lib/radar/score.ts`) con pruebas.
 - Adaptador de CJ Dropshipping y tarea diaria `/api/cron/radar` (05:00 UTC). **Sin probar contra el API real.**
 - Panel en https://radartech-ivory.vercel.app: acceso, Inicio, Radar, El proyecto (no técnico), Mi cuenta, Sistema, Cambios. Vídeos, Tiendas e Ingresos marcados "Pronto".
-- Proyección de gastos y beneficios por fase en `docs/PROYECCION.md` (escenarios con estadísticas del sector; recalcular con datos reales).
+- Proyección de gastos y beneficios por fase en `docs/PROYECCION.md` (escenarios orgánicos y con anuncios de pago, con estadísticas del sector; recalcular con datos reales).
 - Documentación: `AGENTS.md`, `docs/*`, `llms.txt`, contenido del panel en `src/content/`.
 
 ## Bloqueos (dependen de Hugo)
